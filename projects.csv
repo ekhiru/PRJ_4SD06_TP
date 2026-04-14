@@ -1,0 +1,184 @@
+project_title,project_description,email,prof_name
+UGAP (Uniform Graph Approximation and Projection),"The objective is to design a version of UMAP for graph visualization, where the ground-truth distribution is based on Personalized PageRank scores. 
+
+Extensions of this project include:
+* Make it scalable by appropriate node sampling.
+* Add this to scikit-network (pull request).
+
+Reference:
+https://umap-learn.readthedocs.io/en/latest/index.html
+",thomas.bonald@telecom-paris.fr,Thomas Bonald
+Ultra-High-Speed Object Detection via Aggressive Quantization and Inference Optimization,"Real-time object detection is a cornerstone of modern computer vision, with applications ranging from autonomous driving to video surveillance. The YOLO (You Only Look Once) family of models currently defines the state of the art for speed-accuracy trade-offs. The latest release, YOLO26n, achieves ~40 mAP on COCO with an inference latency of approximately 1.5 ms on a T4 GPU in FP16, but can we go even faster?
+
+In this project, students will attempt to break the 1000 FPS barrier on object detection by pushing the limits of model quantization and inference optimization. Starting from a public benchmark dataset (e.g., COCO or Pascal VOC) and a state-of-the-art nano-scale YOLO model (YOLO26n or YOLOv12n), students will explore the full pipeline:
+
+-Data preprocessing & training: Fine-tuning or training a lightweight detection model on a public dataset, understanding data augmentation, anchor-free detection, and loss functions.
+
+-Quantization: Applying aggressive quantization techniques — from FP16 to INT8, and potentially INT4 — using frameworks such as TensorRT, ONNX Runtime, or OpenVINO. Students will study post-training quantization (PTQ) vs. quantization-aware training (QAT) and measure the accuracy-speed trade-off at each precision level.
+
+-Inference optimization: Leveraging TensorRT graph optimizations (layer fusion, kernel auto-tuning), model pruning, and knowledge distillation to further reduce latency.
+
+-Benchmarking: Rigorous FPS and mAP measurement across different hardware configurations (GPU, CPU, edge devices if available), with the explicit goal of surpassing 1000 FPS while maintaining acceptable detection quality.
+
+-This project gives students hands-on experience across the entire ML deployment stack while pursuing an ambitious and clearly measurable objective.",nessim.benabbes@ip-paris.fr,Nessim Ben Abbes
+Better embeddings for better GNNs,"Mirakl builds e-commerce marketplace platforms, where understanding how products are used and bought together is essential. Interaction signals such as co-purchases can be represented as a graph and used to predict useful product properties, for example category or attributes, with Graph Neural Networks (GNNs).
+
+This project studies how the choice of node features affects GNN performance on an e-commerce co-purchase graph built from public Amazon datasets. Instead of relying on the usual precomputed bag-of-words style features found in many benchmarks, students will generate product embeddings using frozen pretrained models: modern text transformers (for example BERT-like models, Qwen/Alibaba embedders) and, optionally, multimodal or vision models (for example CLIP, VGG, DINO) to embed images. These embeddings will be used as node features to train and evaluate standard GNNs (GCN/GraphSAGE/GAT) on a downstream task such as product classification.
+
+Deliverables include a reproducible pipeline (dataset to graph to features to GNN), a comparison of embedding methods against simple baselines (TF-IDF/bag-of-words), and an analysis of accuracy versus cost and complexity.",clement.wang@ip-paris.fr,Clement Wang
+"Fast multi-objective, multi-agent environments for complex reinforcement learning research","This project consists in implementing fast versions of common environments used
+in multi-objective, multi-agent reinforcement learning (MOMARL) research. These fast versions will leverage the speed and low-level control of C and integrate natively with PufferLib, a performance-first framework for reinforcement learning. The resulting environments might not only be valuable to research grups within IP Paris, but also be of interest for the mantainers of PufferLib, to which it might be possible to contribute thanks to the project being open-source.
+
+During the project, the student will first have to research which environments are most common in MOMARL, define a plan for migrating them to PufferLib, implement their fast version in C, and verify their correctness through tests and comparisons with the originals.",georgios.bakirtzis@telecom-paris.fr,Georgios Bakirtzis
+Layer-wise Representation Analysis and Information Fusion in EEG Foundation Models,"Modern EEG Foundation Models (EFMs) [1-2] achieve impressive results, but they lack a clear understanding of how neural information ""matures"" as it passes through their layers. This research investigates the transition from raw signal processing to high-level diagnostic features. What they have to do is:
+- The student will systematically evaluate the model’s hierarchy by truncating the backbone at varying depths. This identifies the exact point where task-relevant performance peaks or plateaus for tasks like seizure detection or sleep staging.
+- To explain what is learned at each depth, the student will correlate layer-wise activations with classical neuroscientific biomarkers (like Alpha/Beta power and spatial topography). This will reveal if certain layers specialize in simple rhythms while others focus on complex clinical patterns.
+- Based on the discovery of which layers are ""experts"" at which features, the student will design a mechanism to ""mix"" these specific layers. The goal is to see if a weighted fusion of diverse layers outperforms the standard approach of using only the final layer.
+[1] Wang, Jiquan, et al. ""Cbramod: A criss-cross brain foundation model for eeg decoding."" arXiv preprint arXiv:2412.07236 (2024).
+[2] Zhou, Yuchen, et al. ""Csbrain: A cross-scale spatiotemporal brain foundation model for eeg decoding."" arXiv preprint arXiv:2506.23075 (2025).",tuan.doan@ip-paris.fr,Tuan-Kiet Doan
+Towards Clinically Robust EEG Foundation Models: Self-Supervised Representation Learning for Neurological Diagnosis,"Electroencephalography (EEG) is one of the most important diagnostic tools in clinical neurology, yet its interpretation remains time-intensive, highly subjective, and dependent on scarce specialized expertise. Many neurological conditions — including epilepsy, sleep disorders, and neurodegenerative diseases — remain underdiagnosed, with significant unmet medical need worldwide. Foundation models, which have already proven transformative in natural language processing and medical imaging, offer a promising path to address this challenge: by pre-training large neural networks on massive volumes of unlabeled data through self-supervised learning (SSL), they learn generalizable representations that dramatically reduce the need for expert annotations in downstream clinical tasks — and have the potential to fundamentally reshape neurological diagnosis.
+
+Despite recent progress, current EEG foundation models present important limitations for robust clinical deployment:
+Representational robustness. Current SSL objectives do not guarantee that learned representations capture physiologically meaningful structures rather than statistical artifacts or acquisition biases. Inter-subject, inter-center, and inter-device variability remain major barriers to generalization.
+Multi-scale temporal modeling. Clinically relevant EEG patterns span very different time scales — from millisecond-level events (epileptic spikes) to multi-minute structures (sleep spindles, sleep architecture over a full night). Current fixed-resolution architectures do not naturally capture this temporal hierarchy.
+Clinical interpretability. Latent representations remain largely opaque to clinicians. Yet physician trust and regulatory requirements (MDR, IEC 62304) demand explanation mechanisms grounded in known EEG physiology.
+Uncertainty quantification. In medical decision-making, knowing when a model's prediction is reliable — and when it should abstain — is essential but remains underexplored in EEG foundation models.
+
+Objectives :
+1) Theoretically grounded SSL objectives for clinical EEG. Standard SSL approaches developed on natural images or generic time series may not be well-suited to the specific challenges of clinical EEG: high inter-subject variability, heterogeneous acquisition protocols, and a low signal-to-noise ratio dominated by physiological and environmental artifacts. In this project SSL objectives that are better adapted to these constraints, drawing inspiration from information-theoretic frameworks, hierarchical representation learning, and contrastive approaches, will be investigated. Multiple candidate objectives will be designed, theoretically analyzed, and empirically compared.
+2) Multi-scale temporal representations. Architectures and pre-training strategies capable of jointly capturing short-range and long-range temporal dependencies in EEG will be explored. This includes investigating multi-resolution tokenization schemes, hierarchical encoder designs, and attention mechanisms adapted to long EEG recordings. A central question will be whether a single foundation model can efficiently encode multiple temporal scales, or whether dedicated hierarchical architectures are necessary.
+",van-tam.nguyen@telecom-paris.fr,Van-Tam Nguyen
+ML based portfolio management ,The goal of the project is to elaborate an automated investment strategy fed with financial/economic data combined with ML predictions of the market evolution.,stephan.clemencon@telecom-paris.fr,Stéphan Clémençon
+Decoding the brain: Benchmarking and optimizing deep learning models for EEG signals,"EEG signals are widely used in medical AI and brain-computer interfaces, but it remains unclear which machine learning and deep learning models perform best and why. 
+
+We provide a complete pipeline for handling EEG datasets, including preprocessing, training, evaluation, and experiment tracking. Students can plug in existing models or develop their own models to tackle classification tasks (for example, predicting motor imagery classes such as left-hand vs. right-hand movement on BCI datasets).
+
+The main goal of the project is to identify what makes an EEG model perform well and find the best model. Students will explore and train different model families (CNNs, Transformers, classical methods, hybrid models) and systematically study key factors such as window length, model depth, convolutional or attention layers, and other hyperparameters. They will aim to extract clear insights into which design choices are most effective across datasets. 
+
+Finally, students will build an interactive leaderboard to visualize the performance of all tested models. 
+
+Through this project, students will gain practical experience in EEG machine learning, model training and evaluation, and rigorous experimentation.",tom.maye-lasserre@ip-paris.fr,Tom Maye-Lasserre
+Comparing Tabular Models and LLMs for Medical Tabular Data Analysis,"This project aims to establish a comprehensive benchmark for evaluating and comparing the performance of Large Language Models (LLMs), tabular foundation models, and classical tabular methods in analysing diverse medical datasets. The study will systematically assess three distinct approaches:
+
+- Classical tabular methods: These include traditional machine learning techniques such as decision trees, random forests, and gradient boosting, which are widely used for structured data analysis.
+
+- LLM-based methods leveraging embeddings: Here, tabular medical data is serialised into text, and embeddings are used to capture semantic relationships before generating direct answers or insights.
+
+- Tabular foundation models: These models are specifically designed to handle structured data, enabling direct analysis without serialisation, and are optimised for tasks involving tabular formats.
+
+The benchmark will use a diverse set of medical datasets to ensure robustness and generalizability. The primary objective is to determine which of these approaches—classical tabular methods, LLMs with embeddings, or tabular foundation models—yields the most accurate, efficient, and clinically meaningful results for medical diagnostics.
+",maxime.difolco@telecom-paris.fr,Maxime Di Folco
+Guiding Complex Networks through State Changes ,"This project aims to investigate how large complex networks can be influenced, or nudged, so as to change their overall state. It assumes that state changes in any node will somehow propagate to neighbouring nodes. The objective is to determine the number and positions of nodes in the network (e.g. with respect to their degree or centrality) that should be altered to achieve global state changes over the entire network. Node alterations imply changing their states. 
+
+The study will be carried out for networks featuring different topologies (e.g. scale-free, small world, random) [1]. It will also consider networks of various sizes to establish how the findings concerning the most influential nodes would scale with the network size. It can start with simple graphs featuring linear inter-node propagation of state changes; and progressively introduce additional complexity (e.g. non-linear state propagation, different propagation delays, various network topologies, diverse network sizes). 
+
+The findings in [2] on the controllability of complex networks can be a starting point. Replicating these results first will allow better understanding the problem at hand. Further factors and case studies can be considered afterwards. Expected results should be based on both theoretical estimates and simulation – e.g. using agent-based modelling platforms such as NetLogo (http://ccl.northwestern.edu/netlogo/) or Processing (https://processing.org/). 
+
+Reference
+[1] Reka Albert, Albert-Laszlo Barabasi, ``Statistical mechanics of complex networks’’, Reviews of Modern Physics (Journal), Vol. 74, pages 47-97
+[2] Yang-Yu Liu, Jean-Jacques Slotine, Albert-László Barabási, ``Controllability of complex networks’’, Nature (Journal), Issue 7346, Vol. 473, pages 167-173",ada.diaconescu@telecom-paris.fr,Ada Diaconescu
+Event Classification in Distributed Acoustic Sensing,"Distributed Acoustic Sensing (DAS) is a vibration monitoring technology that uses ordinary optical fiber as the sensing medium. It detects events in the environment surrounding the fiber by analyzing minute changes in the Rayleigh backscattered signal at various points along the fiber. To give a simple example: a single optical fiber can be equivalent to thousands of continuously distributed ""virtual microphones,"" enabling real-time monitoring of vibration events within the fiber's range with extremely high spatial resolution. Notable applications include perimeter intrusion detection, oil and gas pipeline monitoring, road and rail traffic surveillance, and seismic observation.
+
+The existing DAS data acquisition and processing pipeline typically comprises two stages: a digital signal processing (DSP) module that converts raw digital signals into optical phase data, followed by a data-driven AI model that analyzes the phase information. However, DAS systems generate massive volumes of data with significant noise, and traditional approaches rely heavily on handcrafted feature extraction, which limits their generalization capability.
+
+In this project, we propose to design and evaluate a model for DAS event classification, including feature representation, and self-supervised classification. Specifically, students will first explore and compare multiple feature representation strategies, for instance time-frequency spectrograms, wavelet transforms, and learned embeddings to identify the most discriminative representation space. Finally we will use the extracted features to perform event detection on our dataset combining supervised and unsupervised approaches.
+
+In this project, we apply advanced ML techniques to the real world problem, which is a very meaningful hands-on experience. The project involves a complete research chain, from feature engineering and model design to validation on real datasets, making it a comprehensive scientific research training experience. The expected outcomes are notebooks including feature extraction, model training, and evaluation, along with a short report.",jiawei.luo@ip-paris.fr,Jiawei Luo
+Audio-visual Digital Twin of Telecom Paris rooms,"This project aims to validate a dataset of real indoor environments collected at Télécom Paris, comprising 3D meshes acquired with a Microsoft HoloLens 2 and room impulse responses (RIRs). The dataset represents a significant step toward building perceptually accurate digital twins, that is, the virtual replicas of physical spaces that are both visually navigable and acoustically faithful.
+Students will first audit and process the raw meshes (denoising, simplification) using open-source tools such as Open3D and characterize the measured RIRs through standard acoustic descriptors (RT60, direct-to-reverberant ratio, clarity). A key validation task is to assess whether simulated RIRs, generated from the same geometry, are consistent with the measurements. As a baseline, students will use shoebox approximations via pyroomacoustics [1]; as a stretch goal, they will attempt mesh-based acoustic simulation using ray-tracing methods. The gap between simulation and measurement will quantify both the quality of the geometric capture and the sensitivity of acoustic simulation to material assignment, a known open problem in the field.
+In the second phase, students will build navigable visual representations of the rooms (e.g., using Blender or Unity) and integrate dynamic acoustic rendering, benchmarking available audio-visual navigation frameworks such as SoundSpaces [2]. The long-term vision motivating this work is a digital classroom, an accurate, acoustically realistic virtual replica of a teaching space, enabling research in speech intelligibility, noise assessment, and immersive education.
+Students will be evaluated on the rigor of their validation methodology, the creativity to model the problem, the quality of their digital twin pipeline, and the clarity of their analysis of simulation-measurement discrepancies.
+
+[1] Scheibler et al., ""Pyroomacoustics: A Python Package for Audio Room Simulation and Array Processing Algorithms,"" ICASSP, 2018.
+[2] https://vision.cs.utexas.edu/projects/audio_visual_navigation/",diego.dicarlo@telecom-paris.fr,Diego Di Carlo
+Synthetic Data for Entity Linking Domain Adaptation,"Entity Linking (EL) is the task of mapping ambiguous text mentions to their corresponding entities within a target Knowledge Base (KB) or Knowledge Graph (KG). While multiple approaches exist, they are often tied to specific, general-knowledge domains (typically Wikipedia/Wikidata). Applying these models to specialized domains (e.g., law, biomedicine) requires fine-tuning, but domain-specific EL data is notably scarce and manual annotation is expensive.
+
+Given a specific domain and a target KB/KG, this project aims to:
+1) Design a synthetic data generation algorithm tailored to the target domain.
+2) Validate the approach by fine-tuning models on the generated synthetic data.
+3) Benchmark the results by comparing these models against zero-shot transfer baselines and models fine-tuned on real, human-annotated in-domain data.",samy.haffoudhi@telecom-paris.fr,Samy Haffoudhi
+XR-Supported Shoulder Rehabilitation: AI Motion Analysis & Compensation Detection,"Motivation:
+Shoulder rehab requires precise monitoring of range of motion and compensatory patterns, but standard telehealth lacks objective analysis tools. This project leverages AI, computer vision, and XR to create automated movement assessment systems for enhanced therapy outcomes.
+
+Project Description:
+Students will design and implement a pipeline for shoulder rehabilitation support in XR environments. Starting with pose estimation models (e.g., MediaPipe, OpenPose), the system will track key shoulder movements (flexion, abduction, and rotation) and use machine learning to detect compensatory patterns such as trunk involvement or scapular dyskinesis. Open biomechanics datasets (e.g., OpenBiomechanics, PhysioNet) will be used for training and validation, benchmarked against motion capture ground truth. The final deliverable will integrate movement quality assessment with an XR feedback interface, exploring how actionable guidance can be delivered to support therapist and/or patient during rehabilitation sessions.",fehmi.boyacioglu@ip-paris.fr,Fehmi Boyacioglu
+Referential inferences and lexical discourse analysis from structured interview data,"The goal of this project is to analyze how participants refer to visual elements and how their discourse differs when discussing fi ctional versus real-world data visualizations.
+We conducted 10 semi-structured interviews to investigate how prior knowledge infl uences the interpretation of climate-related visualizations. Participants viewed two maps representing average temperature data: a fi ctional map and a real-world map of France (which they were familiar with). Participants completed a series of 4 pre-determined tasks, then answered 11 questions on how readable they found the visual representation. This part was recorded and transcribed. The project focuses on alignment between discourse and experimental structure and has two main components that can be divided between two groups of students:
+● referential expressions (e.g., “the previous one”, “this map”)
+● lexical variation across conditions
+Data:
+● Interview transcripts (csv with timestamps)
+● Context:
+   ● Interview questions
+   ● Experimental protocol (questions, tasks, stimuli images)
+   ● Metadata: experimental condition (for each participant, order in which they saw the visualizations)",anne-flore.cabouat@telecom-paris.fr,Anne-Flore Cabouat
+Automatic extraction of semantic AOIs from heterogeneous SVG visualizations,"Most gaze metrics used in eye-tracking studies depend on the spatial definition of Areas Of Interest (AOIs). The data for this project come from a study investigating fine-grained reading behavior on visual data representations to better characterize the features that allow humans to read data more or less easily.
+This project will help solve the following problem:
+How can idiom-specific SVG structures be transformed into a unified Area Of Interest representation suitable for analyses (visual features + gaze data) across heterogeneous data visualizations?
+● Data:
+   ● structured SVG files (16 total)
+   ● pilot eye-tracking data
+
+---------------------
+Option A — AOI extraction pipeline
+
+Students will build a pipeline that parses SVG files and extracts a unified AOI representation.
+
+Tasks include:
+- parsing SVG structure
+- identifying visual elements (data marks, axes, legend items, labels)
+- retrieving semantic information from IDs, classes, and group hierarchy
+- constructing a standardized AOI table
+
+Deliverables:
+- standardized AOI table (JSON or dataframe)
+- inspectable hierarchical representation of each visualization
+- documentation of parsing and normalization choices
+
+---------------------
+Option B — Impact of AOI definition on gaze analysis
+
+Students will compare different AOI definition strategies and evaluate how they affect gaze metrics.
+
+Examples of AOI strategies:
+- high-level grouping (e.g., plot area, legend container)
+- semantically grouped elements (e.g., marks, axes, legend items)
+- low-level elements (individual SVG primitives)
+
+Students will compute and compare:
+- number of AOIs
+- dwell time distributions
+- transition matrices
+- simple fragmentation measures (e.g., entropy, revisit rates)
+
+Deliverables:
+- implementation of multiple AOI strategies
+- comparison of gaze metrics under each strategy (within-participant, within-stimulus)
+
+---------------------
+Suggested Python modules for SVG parsing and geometry handling:
+● xml.etree
+● svg.path
+● shapely
+",anne-flore.cabouat@telecom-paris.fr,Anne-Flore Cabouat
+Humour Generation and Detection using Large Language Models,"Humor is a complex and subjective aspect of human language, often relying on context,cultural knowledge, and subtle linguistic cues. While Large Language Models (LLMs) have demonstrated strong performance across many natural language processing tasks, humor detection and generation (Loakman et al. 2025) remain particularly challenging because they require creativity and non-literal interpretation. Recent research suggests that LLMs often rely more on learned patterns than on a genuine understanding of humor, which raises questions about how well they truly grasp what makes something funny. This project focuses on exploring these limitations and capabilities in a systematic way.
+
+Previous studies have begun to address this problem from different angles. For example, (Zachary et al. 2026) demonstrates how LLMs can be used to generate “unfunny” counterparts of jokes, improving datasets for humor detection tasks. Another study by (Evstafev et al. 2025) investigates how different model configurations and parameters influence the quality of generated humor, showing that performance varies significantly depending on how the model is tuned.
+
+This project aims to reproduce and analyze key findings from these studies by evaluating an LLM on humor detection datasets and experimenting with its ability to generate jokes under different prompting strategies. The expectation is to find that models perform relatively well on structured humor detection tasks but struggle with more nuanced or context-dependent humor. Additionally, a comparison of the generated outputs with human judgments to better understand whether the model’s humor reflects genuine comprehension or surface-level imitation.
+
+(Loakman et al. 2025) T. Loakman, W. Thorne, C. Lin: Who's Laughing Now? An Overview of Computational Humour Generation and Explanation. CoRR abs/2509.21175 (2025) 
+
+(Zachary et al. 2026) Z. Horvitz , J. Chen , R. Aditya , H. Srivastava , R. West , Z. Yu , K. R. McKeown : Getting Serious about Humor: Crafting Humor Datasets with Unfunny Large Language Models. ACL (2024). 
+
+(Evstafev et al. 2025) E. Evstafev : Optimizing Humor Generation in Large Language Models: Temperature Configurations and Architectural Trade-offs. CoRR abs/2504.02858 (2025)",mehwish.alam@telecom-paris.fr,Mehwish Alam
+Foundational Models for Meme Understanding ,"Meme understanding is an important multimodal AI problem because memes combine images, text, and cultural context to convey nuanced, often implicit meanings that are difficult for models to interpret (Sharoor et al. 2026). Recent work such as Hateful Memes Dataset (Kiela et al. 2020) and Memotion Dataset highlights the challenges of detecting humor, sarcasm, and harmful content in memes. Existing methods include multimodal transformers and vision-language models like LLaVA that jointly process images and text. However, these models often struggle with implicit cultural references and compositional reasoning. This project aims to systematically evaluate foundational models on meme understanding benchmarks. Students will experiment with open-source models (e.g., LLaVA) to analyze how memes are encoded and interpreted. A key focus will be identifying hallucinations, where models infer incorrect or non-existent meanings from memes. The project will compare performance across datasets and analyze failure patterns qualitatively and quantitatively. Ultimately, the goal is to better understand limitations of current models and propose directions for more robust meme understanding systems.
+
+(Sharoor et al. 2026) A. E. Shahroor et al. MemeLens: Multilingual Multitask VLMs for Memes. CoRR abs/2601.12539 (2026)
+
+(Kiela et al. 2020) D. Kiela et al. The Hateful Memes Challenge: Detecting Hate Speech in Multimodal Memes. NeurIPS 2020
+
+(Sharma et al. 2020) C. Sharma et al. SemEval-2020 Task 8: Memotion Analysis- the Visuo-Lingual Metaphor! SemEval@COLING 2020
+
+Contact: Assoc. Prof. Mehwish Alam (mehwish.alam@telecom-paris.fr)
+",mehwish.alam@telecom-paris.fr,Mehwish Alam
